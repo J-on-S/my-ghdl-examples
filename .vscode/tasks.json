@@ -1,0 +1,149 @@
+{
+    // my-ghdl-examples VS Code Tasks
+    //
+    // Default Keybindings to simulate and open the GHDL Waveform:
+    //   - CTRL + SHIFT + B
+    //   - CMD  + SHIFT + B
+    //
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // make is required!!!
+            "label": "Run All Testbenches",
+            "type": "shell",
+            "command": "make",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "clear": true
+            },
+            "icon": {"color": "terminal.ansiYellow", "id": "checklist"},
+            "problemMatcher": {
+                "owner": "ghdl",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "source": "ghdl",
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s*(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            }
+        },
+        {
+            "label": "Index VHDL Sources",
+            "type": "shell",
+            "command": "ghdl",
+            "args": [
+                "-i",
+                "--std=93",
+                "--ieee=standard",
+                "-frelaxed",
+                "--workdir=.",
+                "./*.vhd"
+            ],
+            "group": "build",
+            "presentation": {
+                // Reveal the output only if unrecognized errors occur.
+                "reveal": "silent",
+                "clear": true
+            },
+            "icon": {"color": "terminal.ansiYellow", "id": "search"}
+        },
+        {
+            "label": "Make Open Testbench File",
+            "type": "shell",
+            "command": "ghdl",
+            "args": [
+                "-m",
+                "--std=93",
+                "--ieee=standard",
+                "-frelaxed",
+                "--workdir=.",
+                "--time-resolution=fs",
+                "${fileBasenameNoExtension}"
+            ],
+            "group": "build",
+            "presentation": {
+                // Reveal the output only if unrecognized errors occur.
+                "reveal": "silent",
+                "clear": true
+            },
+            "icon": {"color": "terminal.ansiYellow", "id": "checklist"},
+            "problemMatcher": {
+                "owner": "ghdl",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "source": "ghdl",
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):\\s*(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "dependsOn": ["Index VHDL Sources"]
+        },
+        {
+            "label": "Run Open Testbench File",
+            "type": "shell",
+            "command": "ghdl",
+            "args": [
+                "-r",
+                "--std=93",
+                "--ieee=standard",
+                "-frelaxed",
+                "--workdir=.",
+                "--time-resolution=fs",
+                "${fileBasenameNoExtension}",
+                "--read-wave-opt=.ghdl-wave-opt",
+                "--vcd=${fileBasenameNoExtension}.vcd"
+            ],
+            "group": "build",
+            "presentation": {
+                // Reveal the output only if unrecognized errors occur.
+                "reveal": "silent",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "icon": {"color": "terminal.ansiYellow", "id": "checklist"},
+            "problemMatcher": {
+                "owner": "ghdl",
+                "fileLocation": ["relative", "${workspaceFolder}"],
+                "source": "ghdl",
+                "pattern": {
+                    "regexp": "^(.*):(\\d+):(\\d+):@\\d+.*:\\(assertion (warning|error)\\):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "dependsOn": ["Make Open Testbench File"]
+        },
+        {
+            "label": "Create and View Waveform for Open Testbench File",
+            "type": "shell",
+            "command": "code",
+            "args": ["${fileBasenameNoExtension}.vcd"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "clear": true
+            },
+            "icon": {"color": "terminal.ansiYellow", "id": "agent"},
+            "dependsOn": ["Run Open Testbench File"]
+        }
+    ]
+}

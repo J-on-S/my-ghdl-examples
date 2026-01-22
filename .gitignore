@@ -1,0 +1,18 @@
+# Files listed here are NOT included # in my repository of GHDL examples.
+# They are either the output of commands
+# or specify platform-/user-specific configuration.
+
+### GHDL Output ###
+# Result of indexing files
+*.cf
+# Waveform from VHDL simulation
+*.vcd
+
+### VS Code ###
+.vscode/**/*
+# Some default tasks come with this repository.
+# They are not excluded from the repository.
+!.vscode/tasks.json
+
+### Tags ###
+tags
