@@ -13,6 +13,7 @@
 # Some default tasks come with this repository.
 # They are not excluded from the repository.
 !.vscode/tasks.json
+!.vscode/extensions.json
 
 ### Tags ###
 tags
