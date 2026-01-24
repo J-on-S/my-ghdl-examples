@@ -14,7 +14,6 @@ WAVE_OPT = .ghdl-wave-opt
 WAVEFORMS = $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%.vcd,$(VHDL_TB_FILES))
 VHDL_STD = 93
 INDEX = $(BUILD_DIR)/work-obj$(VHDL_STD).cf
-TIME_RESOLUTION = fs
 
 ### FLAGS ###
 GHDLFLAGS = --std=$(VHDL_STD) --ieee=standard -frelaxed --workdir=$(BUILD_DIR)
@@ -25,10 +24,10 @@ all: $(WAVEFORMS)
 
 %.vcd: $(INDEX)
 	# ghdl -m <unit> : Makes the unit
-	$(GHDL) -m $(GHDLFLAGS) --time-resolution=$(TIME_RESOLUTION) $(notdir $(basename $@))
+	$(GHDL) -m $(GHDLFLAGS) $(notdir $(basename $@))
 	mkdir -p $(dir $@)
 	# ghdl -r <unit> : Elaborates and runs the unit
-	$(GHDL) -r $(GHDLFLAGS) --time-resolution=$(TIME_RESOLUTION) $(notdir $(basename $@)) \
+	$(GHDL) -r $(GHDLFLAGS) $(notdir $(basename $@)) \
 		$(SIMFLAGS) --vcd=$@
 
 $(INDEX): $(VHDL_SOURCE_FILES)

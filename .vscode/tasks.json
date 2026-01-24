@@ -67,7 +67,6 @@
                 "--ieee=standard",
                 "-frelaxed",
                 "--workdir=.",
-                "--time-resolution=fs",
                 "${fileBasenameNoExtension}"
             ],
             "group": "build",
@@ -102,7 +101,6 @@
                 "--ieee=standard",
                 "-frelaxed",
                 "--workdir=.",
-                "--time-resolution=fs",
                 "${fileBasenameNoExtension}",
                 "--read-wave-opt=.ghdl-wave-opt",
                 "--vcd=${fileBasenameNoExtension}.vcd"
