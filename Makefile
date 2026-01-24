@@ -12,6 +12,9 @@ VHDL_SOURCE_FILES +=  $(wildcard $(SOURCE_DIR)/**/*.vhd)
 VHDL_TB_FILES = $(filter %_tb.vhd,$(VHDL_SOURCE_FILES))
 WAVE_OPT = .ghdl-wave-opt
 WAVEFORMS = $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%.vcd,$(VHDL_TB_FILES))
+OBJECTS ::= $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%.o,$(VHDL_SOURCE_FILES))
+OBJECTS += $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/e~%.o,$(VHDL_TB_FILES))
+EXECUTABLES = $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%,$(VHDL_TB_FILES))
 VHDL_STD = 93
 INDEX = $(BUILD_DIR)/work-obj$(VHDL_STD).cf
 
@@ -37,5 +40,5 @@ $(INDEX): $(VHDL_SOURCE_FILES)
 
 .PHONY: clean
 clean:
-	-rm $(WAVEFORMS) $(INDEX)
+	-rm $(WAVEFORMS) $(OBJECTS) $(EXECUTABLES) $(INDEX)
 

@@ -5,6 +5,9 @@
 ### GHDL Output ###
 # Result of indexing files
 *.cf
+# Output from compiling on LLVM backend
+*.o
+*_tb
 # Waveform from VHDL simulation
 *.vcd
 
