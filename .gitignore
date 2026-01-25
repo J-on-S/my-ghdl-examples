@@ -9,7 +9,7 @@
 *.o
 *_tb
 # Waveform from VHDL simulation
-*.vcd
+*.ghw
 
 ### VS Code ###
 .vscode/**/*

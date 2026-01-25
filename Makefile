@@ -11,7 +11,7 @@ VHDL_SOURCE_FILES ::= $(wildcard $(SOURCE_DIR)/*.vhd)
 VHDL_SOURCE_FILES +=  $(wildcard $(SOURCE_DIR)/**/*.vhd)
 VHDL_TB_FILES = $(filter %_tb.vhd,$(VHDL_SOURCE_FILES))
 WAVE_OPT = .ghdl-wave-opt
-WAVEFORMS = $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%.vcd,$(VHDL_TB_FILES))
+WAVEFORMS = $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%.ghw,$(VHDL_TB_FILES))
 OBJECTS ::= $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%.o,$(VHDL_SOURCE_FILES))
 OBJECTS += $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/e~%.o,$(VHDL_TB_FILES))
 EXECUTABLES = $(patsubst $(SOURCE_DIR)/%.vhd,$(BUILD_DIR)/%,$(VHDL_TB_FILES))
@@ -25,13 +25,13 @@ SIMFLAGS = --read-wave-opt=$(WAVE_OPT)
 .PHONY: all
 all: $(WAVEFORMS)
 
-%.vcd: $(INDEX)
+%.ghw: $(INDEX)
 	# ghdl -m <unit> : Makes the unit
 	$(GHDL) -m $(GHDLFLAGS) $(notdir $(basename $@))
 	mkdir -p $(dir $@)
 	# ghdl -r <unit> : Elaborates and runs the unit
 	$(GHDL) -r $(GHDLFLAGS) $(notdir $(basename $@)) \
-		$(SIMFLAGS) --vcd=$@
+		$(SIMFLAGS) --wave=$@
 
 $(INDEX): $(VHDL_SOURCE_FILES)
 	mkdir -p $(BUILD_DIR)

@@ -7,7 +7,7 @@ all designed for a fluid VHDL writing experience.
 
 ### Installing GHDL
 
-GHDL is used for analyzing and simulating VHDL. 
+GHDL is used for analyzing and simulating VHDL.
 
 Here is a guide for installing
 [ghdl](https://github.com/ghdl/ghdl?tab=readme-ov-file#getting-ghdl).
@@ -16,19 +16,16 @@ Here is a guide for installing
 
 Check out [VS Code](https://code.visualstudio.com/download)'s Download Page.
 
-### Acquiring WaveTrace
+### Acquiring Surfer for VS Code
 
-WaveTrace is a VS Code extension for viewing VCD waveform files.
-![WaveTrace VS Code Extension](./doc/wavetrace-page.png "WaveTrace: View VCD waveforms the easy way")
-Open the Extensions tab (`CTRL`/`CMD` + `SHIFT` + `TAB`) to install it.
+Surfer is a VS Code extension for viewing GHW waveform files.
+When prompted, install the recommended extension in VS Code.
 
-### Installing GTKWave
+### Using Surfer Standalone (or on the Web)
 
-This is an **optional** tool for viewing VCD waveform files.
+Surfer is a powerful tool for viewing GHW waveform files.
 
-If you use VS Code, you are recommened to use the **WaveTrace** extension **instead**.
-
-Otherwise, see [GTKWave](https://gtkwave.sourceforge.net/)'s homepage for installation directions.
+See [Surfer](https://surfer-project.org/)'s homepage to get started.
 
 ## Get Started
 
@@ -48,11 +45,8 @@ then follow the relevant guide for [VS Code](#vs-code),
 1. In the editor, open a testbench file (often ending in `_tb.vhd`).
 2. Hit `CTRL`/`CMD` + `SHIFT` + `B`.
 3. Add the signals you want to see.
-4. Hit the full screen icon between the magnifying glasses to zoom in properly.
-5. Enjoy!
-![Waveform for OR gate on WaveTrace](./doc/wavetrace-showcase.png)
-6. Fix any errors in VS Code and try again.
-![Errors are highlighted in the editor.](./doc/ghdl-showcase.png)
+4. Enjoy!
+5. Fix any errors in VS Code and try again.
 
 Under the hood, `ghdl` simulates the currently open testbench file,
 displaying compilation and simulation errors in the editor.
@@ -77,10 +71,7 @@ you may follow these steps.
 ```sh
 make or_gate_tb.vcd
 ```
-2. View it.
-```sh
-gtkwave or_gate_tb.vcd
-```
+2. View it with Surfer.
 3. If you run into issues, try cleaning and starting over.
 ```sh
 make clean
@@ -113,10 +104,7 @@ ghdl -m --std=93 --ieee=standard -frelaxed --workdir=. or_gate_tb
 ghdl -r --std=93 --ieee=standard -frelaxed --workdir=. or_gate_tb --read-wave-opt=.ghdl-wave-opt --vcd=or_gate_tb.vcd
 ```
 
-4. Open the waveform file in gtkwave or any other utility.
-```sh
-gtkwave or_gate_tb.vcd
-```
+4. Open the waveform file in Surfer or any other utility.
 
 ## Limitations
 
